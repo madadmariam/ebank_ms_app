@@ -2,7 +2,6 @@ package ma.mundiapolis.ebankservice.services;
 
 import ma.mundiapolis.ebankservice.entities.AccountRequest;
 import ma.mundiapolis.ebankservice.entities.BankAccount;
-import ma.mundiapolis.ebankservice.feign.CustomerRestClient;
 import ma.mundiapolis.ebankservice.model.Customer;
 import ma.mundiapolis.ebankservice.repository.BankAccountRepository;
 import org.springframework.stereotype.Service;
@@ -16,11 +15,11 @@ import java.util.UUID;
 @Transactional
 public class EbankService {
     private final BankAccountRepository accountRepository;
-    private final CustomerRestClient customerClient;
+    private final CustomerLookupService customerLookup;
 
-    public EbankService(BankAccountRepository accountRepository, CustomerRestClient customerClient) {
+    public EbankService(BankAccountRepository accountRepository, CustomerLookupService customerLookup) {
         this.accountRepository = accountRepository;
-        this.customerClient = customerClient;
+        this.customerLookup = customerLookup;
     }
 
     @Transactional(readOnly = true)
@@ -62,12 +61,12 @@ public class EbankService {
     }
 
     private void requireCustomer(Long customerId) {
-        Customer customer = customerClient.getCustomerById(customerId);
+        Customer customer = customerLookup.findById(customerId);
         if (customer == null) throw new CustomerNotFoundException(customerId);
     }
 
     private BankAccount enrich(BankAccount account) {
-        Customer customer = customerClient.getCustomerById(account.getCustomerId());
+        Customer customer = customerLookup.findById(account.getCustomerId());
         account.setCustomer(customer);
         return account;
     }
