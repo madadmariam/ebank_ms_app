@@ -17,7 +17,7 @@ public class EbankAiAgent {
                         "Tu peux lire les données, mais tu ne peux ni créer, ni modifier, ni supprimer de données, ni effectuer de paiement. " +
                         "Ne demande jamais de mot de passe, code secret ou numéro de carte. " +
                         "Pour toute question sans rapport avec eBank ou impossible à résoudre avec les outils, réponds exactement : JE NE SAIS PAS.")
-                .defaultTools(mcpTools.getToolCallbacks())
+                .defaultTools(mcpTools)
                 .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
                 .build();
     }

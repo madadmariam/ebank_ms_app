@@ -3,6 +3,7 @@ package ma.mundiapolis.ebankservice.controllers;
 import feign.FeignException;
 import ma.mundiapolis.ebankservice.services.AccountNotFoundException;
 import ma.mundiapolis.ebankservice.services.CustomerNotFoundException;
+import ma.mundiapolis.ebankservice.services.CustomerServiceUnavailableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -27,5 +28,10 @@ public class ApiExceptionHandler {
     @ExceptionHandler(FeignException.class)
     ProblemDetail customerServiceUnavailable() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "Customer service is unavailable");
+    }
+
+    @ExceptionHandler(CustomerServiceUnavailableException.class)
+    ProblemDetail customerServiceCircuitOpen() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "Customer service is temporarily unavailable");
     }
 }
